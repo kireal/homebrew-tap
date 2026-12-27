@@ -1,5 +1,37 @@
 # Homebrew tap
 
+Both apps run on Apple silicon Macs with macOS 13 or later. Install either one directly with its full cask name. Homebrew checks the release download against its pinned SHA-256 digest.
+
+## MacSaver
+
+[MacSaver](https://github.com/kireal/macsaver) includes ten generative screen savers and a live gallery. [Review the cask](Casks/macsaver.rb).
+
+```sh
+brew install --cask kireal/tap/macsaver
+open -a MacSaver
+```
+
+This installs the app in `/Applications` and the screen saver in `~/Library/Screen Savers` by default. Press **Return** in the gallery to preview it. For automatic playback, choose **MacSaver** under **Other** in System Settings → Screen Saver. Homebrew leaves your current selection unchanged.
+
+The download is ad hoc signed and has no Apple notarization. See the [MacSaver guide](https://github.com/kireal/macsaver#install-with-homebrew) if you already installed it manually or want to build from source.
+
+### Upgrade
+
+```sh
+brew update
+brew upgrade --cask kireal/tap/macsaver
+```
+
+### Uninstall
+
+Choose another screen saver and quit MacSaver first. This removes both bundles and keeps your preferences.
+
+```sh
+brew uninstall --cask kireal/tap/macsaver
+```
+
+## MacRes
+
 Install [MacRes](https://github.com/kireal/macres), a pixel-art resource monitor for Apple silicon Macs running macOS 13 or later.
 
 ```sh
@@ -28,14 +60,14 @@ brew uninstall --cask kireal/tap/macres
 
 Uninstalling leaves your settings in place.
 
-## Update the cask
+## Update a cask
 
-Maintainers can run these commands with Python 3, curl and an authenticated GitHub CLI after publishing a stable MacRes release.
+After publishing a stable release, use Python 3, curl and an authenticated GitHub CLI. For MacSaver, run the following commands.
 
 ```sh
-python3 scripts/update-macres.py
-git diff -- Casks/macres.rb
-python3 scripts/update-macres.py --check
+python3 scripts/update-macsaver.py
+git diff -- Casks/macsaver.rb
+python3 scripts/update-macsaver.py --check
 ```
 
-The script verifies the DMG against both GitHub’s asset digest and the release checksum file. It updates the version and SHA-256 locally. Review the diff, test a clean installation and an upgrade on an Apple silicon Mac, then commit and push the cask change.
+For MacRes, use `scripts/update-macres.py` and `Casks/macres.rb` instead. Both scripts verify the download against GitHub’s asset digest and the release checksum file. They update the version and SHA-256 locally. Review the diff, test a clean installation and an upgrade on an Apple silicon Mac, then commit and push the cask change.
