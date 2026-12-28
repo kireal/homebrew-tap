@@ -37,9 +37,20 @@ Install [MacRes](https://github.com/kireal/macres), a pixel-art resource monitor
 ```sh
 brew install --cask kireal/tap/macres
 open -a MacRes
+macres --version
 ```
 
 Homebrew downloads the pinned disk image from [MacRes releases](https://github.com/kireal/macres/releases) and verifies its SHA-256 digest. You can [review the cask](Casks/macres.rb) before trusting it. MacRes is ad hoc signed and has no Apple notarization. If macOS shows a warning, [check the download and opening instructions](https://github.com/kireal/macres/blob/main/docs/Guide.md#check-your-download).
+
+The cask [links the CLI from the app bundle](https://docs.brew.sh/Cask-Cookbook#stanza-binary). Open the app to begin recording. After a few samples, run the following queries.
+
+```sh
+macres swarm now
+macres swarm load --since 15m --json
+macres swarm report --since 7d --by day
+```
+
+The [Swarm CLI guide](https://github.com/kireal/macres/blob/main/docs/CLI.md) covers machine selection, storage and process history. Saving sampled process names and monitoring hosts outside the Swarm view are opt-in.
 
 ### Already installed manually?
 
@@ -58,7 +69,7 @@ brew upgrade --cask kireal/tap/macres
 brew uninstall --cask kireal/tap/macres
 ```
 
-Uninstalling leaves your settings in place.
+Homebrew removes the app and the CLI link. It preserves saved hosts, preferences and recorded history. To erase recorded sessions, choose **Settings → History → Clear history** before uninstalling.
 
 ## Update a cask
 

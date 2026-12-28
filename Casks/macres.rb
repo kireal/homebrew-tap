@@ -1,6 +1,6 @@
 cask "macres" do
-  version "0.3.0"
-  sha256 "0fd5a5646c6c76e5c93aa37ba4baf4a19a57460ca6b1b532341ceecaf145d286"
+  version "0.4.0"
+  sha256 "235b636c2873c880d59a95ea42898aa40fd566031bfdff5558c5a835b8fd3934"
 
   url "https://github.com/kireal/macres/releases/download/v#{version}/MacRes-apple-silicon.dmg"
   name "MacRes"
@@ -16,6 +16,7 @@ cask "macres" do
   depends_on macos: :ventura
 
   app "MacRes.app"
+  binary "#{appdir}/MacRes.app/Contents/MacOS/MacRes", target: "macres"
 
   caveats <<~EOS
     MacRes is ad hoc signed and has no Apple notarization.
