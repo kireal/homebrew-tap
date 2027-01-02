@@ -1,6 +1,6 @@
 cask "macres" do
-  version "0.6.3"
-  sha256 "5bd0850ecb94e3702296fe0a27c08777cc4241e51b992e9425f9262034b9293d"
+  version "0.7.0"
+  sha256 "e810c6e3f139e0d3ee5025c1d584a8b15ee236e0a7d68c816e861fe024ab628f"
 
   url "https://github.com/kireal/macres/releases/download/v#{version}/MacRes-apple-silicon.dmg"
   name "MacRes"
